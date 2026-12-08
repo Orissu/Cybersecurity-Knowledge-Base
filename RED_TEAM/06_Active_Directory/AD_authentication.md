@@ -47,3 +47,24 @@ Kerberos is the protocol used nowadays to make requests to the DC. Users who log
  Kerberos stores tickets in credential cache files. Files hold the user's TGT and any service ticket they have obtained during their session.
 
 ## NetNTLM
+
+NetNTLM is used for legacy projects and is noz replqced by Kerberos. It works like this:
+
+the client makes an authentication request to the server and the server responds with a NTLM challenge. Using their hash and the challenge, the user creates a NTLM response and sends it to the server. Then, the server sends the challenge and the response to the Domain Controller and the DC verifies if his response with the NTLM hash is the same as the response sent from the client. If it's the same then the client is allowed to access resources.
+
+NTLM has 2 versions: NTLMv1 (original version and not secure) and NTLMv2 (improved  version from with better cryptography but still vulnerable).
+
+### Benefits
+
+- Simplicity
+- No time synchronisation required: NTLM doesn't depend on synchronised clocks between systems
+- Fallback compatibility: reliable fallback when Kerberos authentication fails
+- Workgroup support: NTLM can be used in non-domain evnironment when Kerberos is unavailable
+
+### Drawbacks
+
+- No mutual authentication: the client cannot veirfy the server's identity leading to Man in the Middle Attacks
+- Weak cryptography: NTLM uses DES encryption, easily crackable.
+- Vulnerable to relay attacks: an attacker can intercept and relay NTLM authentication to gain unauthorised access
+- Pass-the-hash attacks: keep the hash to identify to other services
+- slow performance.
