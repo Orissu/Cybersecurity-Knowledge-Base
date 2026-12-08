@@ -13,3 +13,7 @@ Organizational Units (OU) are container objects that allow to classify users and
 The difference between security groups and Organisational Units are that security groups grant permissions over resources and Organisational Units are used to apply policies.
 
 All credentials are stored in the DOmain Controller (DC). When a user tries to authenticate, there is a request to do so. It can either be a Kerberos request or a NetNTLM request. (See AD_authentication.md).
+
+Domain Promotion is the process of promoting a server to a domain controller. Delegation is giving specific users some control over some OUs.
+We use Group policy Objects (GPO) to manage policies. GPOs can contain policies targetting either users or computers. To configure GPOs we use the Group Policy Management tool. GPOs are distributed to the network through a network share called SYSVOL (stored in the DC). Users should have a network access to synchronise GPOs.
+It may take up to 4 hours to make changes. To force it we can use this command: `gpupdate /force`.
